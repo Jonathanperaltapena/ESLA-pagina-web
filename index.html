@@ -264,6 +264,21 @@ footer .social svg { width: 1.25rem; height: 1.25rem; color: var(--gold-soft); }
 .press h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.2; font-weight: 500; margin: 0.6rem 0 1rem; }
 .press p { margin: 0 0 1rem; color: var(--muted); font-size: 0.9375rem; }
 .press blockquote { margin: 0 0 1.25rem; padding-left: 1rem; border-left: 2px solid var(--gold); font: italic 400 1.125rem/1.45 var(--f-head); color: var(--navy); }
+.press.award { align-items: start; }
+.press.award figure img { aspect-ratio: 960 / 1036; object-fit: cover; }
+.press.award figcaption { margin-top: 0.75rem; font-size: 0.8125rem; color: var(--muted); }
+.award-list { list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; gap: 0.85rem; }
+.award-list li { padding-left: 1.1rem; position: relative; font-size: 0.9375rem; color: var(--muted); }
+.award-list li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 0.45rem; height: 1px; background: var(--gold); }
+.award-list b { display: block; color: var(--navy); font-weight: 600; letter-spacing: 0.01em; }
+.award-seals { display: flex; align-items: center; gap: 1.25rem; margin: 0 0 1.5rem; }
+.award-seals img { height: 72px; width: auto; }
+.award-seals img.member { height: 44px; }
+.award-media { display: grid; gap: 1.75rem; }
+@media (max-width: 899px) { .award-media { display: contents; } .press.award .award-video { order: 3; } }
+.award-video { margin: 0; }
+.award-video video { width: 100%; height: auto; display: block; background: #000; }
+.award-video figcaption { margin-top: 0.5rem; font-size: 0.8125rem; color: var(--muted); }
 .campaign { margin: 0 0 3rem; }
 .campaign img { width: 100%; height: auto; }
 .campaign figcaption { margin-top: 0.75rem; font-size: 0.8125rem; color: var(--muted); }
@@ -546,6 +561,35 @@ footer strong { color: #FFFFFF; font-weight: 600; }
       <h2 class="title-left"><span lang="es">Publicaciones y prensa</span><span lang="en">Publications and press</span></h2>
       <a href="https://www.eslard.com/blog/" target="_blank" rel="noopener"><span lang="es">Ver todas →</span><span lang="en">See all →</span></a>
     </div>
+    <article class="press award" id="quality-festival-2026">
+      <div class="award-media">
+      <figure>
+        <img src="assets/laqi-2026-entrega.jpg" alt="Licda. Jennifer Carolina Guerrero Castellanos y Lic. Noa Penier Peña Gómez con las certificaciones del Latin American Quality Institute otorgadas a ESLA Abogados Consultores" width="960" height="1036" loading="lazy">
+        <figcaption><span lang="es">Licda. Jennifer Carolina Guerrero Castellanos y Lic. Noa Penier Peña Gómez, de ESLA Abogados Consultores, con las certificaciones otorgadas a la firma en el Quality Festival Internacional 2026.</span><span lang="en">Jennifer Carolina Guerrero Castellanos and Noa Penier Peña Gómez, of ESLA Abogados Consultores, with the certifications granted to the firm at the Quality Festival Internacional 2026.</span></figcaption>
+      </figure>
+      <figure class="award-video">
+        <video controls preload="none" playsinline poster="assets/laqi-2026-entrevista-poster.jpg" width="1280" height="720">
+          <source src="assets/laqi-2026-entrevista.mp4" type="video/mp4">
+        </video>
+        <figcaption><span lang="es">Entrevista al Lic. Noa Penier Peña Gómez, abogado de la firma, en el Quality Festival Internacional 2026 (1 min).</span><span lang="en">Interview with Noa Penier Peña Gómez, an associate at the firm, at the Quality Festival Internacional 2026 (1 min).</span></figcaption>
+      </figure>
+      </div>
+      <div>
+        <span class="kicker"><span lang="es">Reconocimiento · Quality Festival Internacional 2026 · 19 de noviembre de 2026</span><span lang="en">Recognition · Quality Festival Internacional 2026 · November 19, 2026</span></span>
+        <h3><span lang="es">ESLA obtiene la Global Law Firm Quality Certification del Latin American Quality Institute</span><span lang="en">ESLA earns the Global Law Firm Quality Certification from the Latin American Quality Institute</span></h3>
+        <p><span lang="es">En el Quality Festival Internacional 2026, celebrado en la República Dominicana, el Latin American Quality Institute (LAQI) otorgó a la firma tres certificaciones y distinguió a su socio, el Lic. Jonathan A. Peralta Peña, con una designación individual.</span><span lang="en">At the Quality Festival Internacional 2026, held in the Dominican Republic, the Latin American Quality Institute (LAQI) granted the firm three certifications and gave its partner, Jonathan A. Peralta Peña, an individual designation.</span></p>
+        <ul class="award-list">
+          <li><b>Global Law Firm Quality Certification</b><span lang="es">Por cumplir los criterios internacionales de calidad del modelo de excelencia LAEM: prácticas de gestión consistentes, profesionalismo y mejora continua.</span><span lang="en">For meeting the international quality criteria of the LAEM excellence model: consistent management practices, professionalism and continuous improvement.</span></li>
+          <li><b>LAQI – Certified Commitment in Law 2026</b><span lang="es">Por su compromiso con la excelencia profesional, la práctica ética y la calidad en el ejercicio del derecho.</span><span lang="en">For its commitment to professional excellence, ethical practice and quality in the legal field.</span></li>
+          <li><b>Member Certification</b><span lang="es">Como miembro activo del LAQI comprometido con el modelo de excelencia LAEM.</span><span lang="en">As an active LAQI member committed to the LAEM excellence model.</span></li>
+          <li><b>Latin American Excellence Counsel</b><span lang="es">Designación individual al Lic. Jonathan A. Peralta Peña por su desempeño profesional y su aporte al ejercicio del derecho.</span><span lang="en">Individual designation granted to Jonathan A. Peralta Peña for his professional performance and contribution to the legal field.</span></li>
+        </ul>
+        <div class="award-seals">
+          <img src="assets/laqi-golden-seal-2026.png" alt="Sello Golden Seal 2026, Latin American Excellence in Law Awards" width="360" height="360" loading="lazy">
+          <img class="member" src="assets/laqi-member.png" alt="Distintivo de miembro del Latin American Quality Institute" width="360" height="203" loading="lazy">
+        </div>
+      </div>
+    </article>
     <article class="press">
       <figure><img src="assets/prensa-mercado-encabezado.jpg" alt="Encabezado del reportaje de Revista Mercado, Top Lawyers, sobre ESLA Abogados Consultores" width="830" height="238" loading="lazy"></figure>
       <div>
@@ -814,9 +858,9 @@ footer strong { color: #FFFFFF; font-weight: 600; }
 <section class="strip" aria-label="Reconocimientos">
   <div class="wrap">
     <ul>
+      <li><q><span lang="es">Global Law Firm Quality Certification</span><span lang="en">Global Law Firm Quality Certification</span></q><small><span lang="es">LAQI · Quality Festival Internacional, 2026</span><span lang="en">LAQI · Quality Festival Internacional, 2026</span></small></li>
       <li><q><span lang="es">The Law Awards 2025</span><span lang="en">The Law Awards 2025</span></q><small>Latin American Quality Institute</small></li>
       <li><q><span lang="es">Certificación Q-ESG</span><span lang="en">Q-ESG Certification</span></q><small><span lang="es">LAQI Impact Summit, 2025</span><span lang="en">LAQI Impact Summit, 2025</span></small></li>
-      <li><q><span lang="es">Seleccionada, Excellence in Law Awards</span><span lang="en">Selected, Excellence in Law Awards</span></q><small><span lang="es">Quality Festival, Panamá, 2025</span><span lang="en">Quality Festival, Panama, 2025</span></small></li>
       <li><q><span lang="es">Más de 20 años de ejercicio</span><span lang="en">More than 20 years of practice</span></q><small><span lang="es">Socio director, litigio civil y comercial</span><span lang="en">Managing partner, civil and commercial litigation</span></small></li>
     </ul>
   </div>
