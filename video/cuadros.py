@@ -35,7 +35,7 @@ SEG = [  # (página, antetítulo, título, línea)
     (11, "Nuestro equipo", "Asociados", "Especialistas a cargo de cada área de práctica."),
     (12, "Nuestro equipo", "El equipo y responsables por área", "Cada asunto, con un responsable identificado."),
     (13, "Presencia internacional", "Aliada en Estados Unidos", "Franny Jerez Morales, en Filadelfia, Pensilvania: apoyo migratorio y documental para la comunidad dominicana."),
-    (14, "Publicaciones y prensa", "Prensa y reconocimientos", "Revista Mercado · The Law Awards 2025 · Certificación Q-ESG"),
+    (14, "Publicaciones y prensa", "Prensa y reconocimientos", "Global Law Firm Quality Certification, LAQI 2026 · Revista Mercado · Certificación Q-ESG"),
     (15, "Publicaciones y prensa", "Entrevistas y publicaciones", "Nuestra visión de la práctica legal, en sus propias palabras."),
     (16, "Publicaciones y prensa", "Próximas publicaciones", "Guías prácticas para inversionistas, empresas y familias."),
     (17, "Referencia", "Legislación de interés", "Las normas que más consultan nuestros clientes."),
