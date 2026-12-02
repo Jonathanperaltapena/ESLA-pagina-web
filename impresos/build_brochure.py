@@ -103,6 +103,16 @@ press = dict(
     quote=es(one(r"<blockquote>(.*?)</blockquote>", news_sec)),
     url=one(r'<article class="press">.*?<a class="btn btn-navy" href="([^"]+)"', news_sec),
 )
+aw_sec = one(r'(<article class="press award".*?</article>)', news_sec)
+award = dict(
+    photo=one(r'<img src="(assets/[^"]+)"', aw_sec),
+    caption=es(one(r"<figcaption>(.*?)</figcaption>", aw_sec)),
+    kicker=es(one(r'<span class="kicker">(.*?)</span>\s*<h3>', aw_sec)),
+    title=es(one(r"<h3>(.*?)</h3>", aw_sec)),
+    text=es(one(r"</h3>\s*<p>(.*?)</p>", aw_sec)),
+    items=[(es(b), es(t)) for b, t in re.findall(r"<li><b>(.*?)</b>(.*?)</li>", aw_sec)],
+    seals=re.findall(r'<div class="award-seals">\s*<img src="([^"]+)".*?<img class="member" src="([^"]+)"', aw_sec, re.S)[0],
+)
 news = []
 for art in re.findall(r"<article>\s*<time.*?</article>", news_sec[news_sec.index('<div class="news">'):], re.S):
     news.append(dict(when=es(one(r"<time[^>]*>(.*?)</time>", art)), title=es(one(r"<h3>(.*?)</h3>", art)),
@@ -245,10 +255,13 @@ page(f'''{h("Presencia internacional", "Aliada en Estados Unidos")}
 
 # 14 · Prensa y reconocimientos
 page(f'''{h("Publicaciones y prensa", "Prensa y reconocimientos")}
-<article class="press"><img src="../assets/prensa-mercado-encabezado.jpg" alt="">
-<p class="kicker">{e(press["kicker"])}</p><h3>{e(press["title"])}</h3><p>{e(press["text"])}</p>
-<blockquote>{e(press["quote"])}</blockquote>
-<div class="qr-row"><div class="qr">{qr(press["url"])}</div><p>Lea el reportaje en la edición digital de Revista Mercado.</p></div></article>
+<article class="award"><div><img class="aw-photo" src="../{award["photo"]}" alt=""><p class="aw-cap">{e(award["caption"])}</p></div>
+<div><p class="kicker">{e(award["kicker"])}</p><h3>{e(award["title"])}</h3><p>{e(award["text"])}</p>
+<ul class="aw-list">{"".join(f"<li><b>{e(b)}</b>{e(t)}</li>" for b, t in award["items"])}</ul>
+<div class="aw-seals"><img src="../{award["seals"][0]}" alt=""><img class="m" src="../{award["seals"][1]}" alt=""></div></div></article>
+<article class="press compact"><img src="../assets/prensa-mercado-encabezado.jpg" alt="">
+<div><p class="kicker">{e(press["kicker"])}</p><h3>{e(press["title"])}</h3><p>{e(press["text"])}</p>
+<div class="qr-row"><div class="qr">{qr(press["url"])}</div><p>Lea el reportaje en la edición digital de Revista Mercado.</p></div></div></article>
 <ul class="strip">{"".join(f'<li><b>{e(q)}</b><span>{e(s)}</span></li>' for q, s in strip)}</ul>''', n=14, head="Publicaciones y prensa")
 
 # 15 · Entrevistas y noticias

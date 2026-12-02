@@ -212,3 +212,22 @@ dd { margin: 0.02in 0 0; color: var(--text); }
 .ally-services li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 0.09in; height: 0.8pt; background: var(--gold); }
 .back-line.small { margin-top: 0.08in; font-size: 8pt; color: #B4BBCB; }
 .ally-note { margin-top: 0.22in; font-size: 8.4pt; font-style: italic; color: var(--muted); }
+
+/* Página 14: certificación LAQI + reseña compacta */
+.award { display: grid; grid-template-columns: 2.05in 1fr; gap: 0.25in; align-items: start; }
+.award .aw-photo { width: 100%; height: 2.75in; object-fit: cover; object-position: 50% 20%; box-shadow: 0 6px 18px rgba(21,30,51,0.18); }
+.award h3 { font-size: 14pt; line-height: 1.2; margin: 0.05in 0 0.06in; }
+.award p { font-size: 8.6pt; margin: 0 0 0.08in; }
+.aw-list { list-style: none; padding: 0; margin: 0 0 0.08in; display: grid; gap: 0.045in; }
+.aw-list li { font-size: 7.9pt; line-height: 1.32; color: var(--muted); padding-left: 0.14in; position: relative; }
+.aw-list li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 0.08in; height: 0.8pt; background: var(--gold); }
+.aw-list b { display: block; color: var(--navy); font-weight: 600; font-size: 8.4pt; }
+.aw-seals { display: flex; align-items: center; gap: 0.18in; }
+.aw-seals img { height: 0.62in; width: auto; }
+.aw-seals img.m { height: 0.38in; }
+.press.compact { display: grid; grid-template-columns: 2.6in 1fr; gap: 0.22in; align-items: center; margin-top: 0.2in; padding: 0.18in; }
+.press.compact > img { margin: 0; }
+.press.compact h3 { font-size: 12.5pt; }
+.press.compact p { font-size: 8.2pt; }
+.press.compact .qr-row .qr { width: 0.7in; }
+.award p.aw-cap { font-size: 7pt; line-height: 1.35; color: var(--muted); margin: 0.07in 0 0; }
