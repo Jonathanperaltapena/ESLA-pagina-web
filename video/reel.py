@@ -95,9 +95,10 @@ def build_html():
         ".grid figcaption{font:500 17px/1.3 Manrope;color:#DCE0EA;margin-top:8px}")
     pages["prensa"] = doc(f'''<div class="safe"><p class="kicker">Prensa y reconocimientos</p><h2>Reconocidos por nuestro trabajo</h2><div class="rule"></div>
 <div class="photo" style="height:auto"><img src="{a("prensa-mercado-encabezado.jpg")}" style="height:auto"></div>
-<ul class="list" style="margin-top:30px"><li>Top Lawyers · Revista Mercado, 2026</li><li>Libro Best Lawyers II · Revista Mercado</li>
-<li>The Law Awards 2025 · LAQI</li><li>Certificación Q-ESG · LAQI Impact Summit</li><li>Seleccionada, Excellence in Law Awards 2025</li></ul></div>''',
-        ".list li{font-size:34px}")
+<ul class="list" style="margin-top:30px"><li>Global Law Firm Quality Certification · LAQI, 2026</li><li>Top Lawyers · Revista Mercado, 2026</li>
+<li>Libro Best Lawyers II · Revista Mercado</li><li>The Law Awards 2025 · LAQI</li><li>Certificación Q-ESG · LAQI Impact Summit</li></ul>
+<img class="seal" src="{a("laqi-golden-seal-2026.png")}"></div>''',
+        ".list li{font-size:34px}.safe{position:absolute}.seal{position:absolute;right:-20px;top:-30px;width:150px;height:150px}")
     pages["aliada"] = doc(f'''<div class="safe"><p class="kicker">Presencia internacional</p><h2>También en Filadelfia, EE. UU.</h2><div class="rule"></div>
 <div class="row"><div class="photo" style="width:400px;height:500px;flex:none"><img src="{a("fjerez.jpg")}"></div>
 <div><h3>Franny Jerez Morales</h3><p class="role">Aliada comercial</p><p class="txt">Apoyo migratorio y documental para la comunidad dominicana, en coordinación con ESLA.</p></div></div>
