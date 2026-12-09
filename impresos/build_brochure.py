@@ -131,6 +131,16 @@ for title, block in re.findall(r'<div class="law-group">\s*<h3>(.*?)</h3>\s*<ul>
     law_groups.append((es(title), laws))
 leg_note = es(one(r'<p class="laws-note">(.*?)</p>', leg))
 
+
+def short_note(note):
+    """Nota de la ley para el libro: completa si es breve; si no, su primera oración, solo si es breve."""
+    if not note:
+        return ""
+    if len(note) < 120:
+        return note
+    first = re.split(r"(?<!arts)(?<!art)(?<!núm)\.\s+(?=[A-ZÁÉÍÓÚÑ])", note)[0]
+    return first if len(first) < 80 else ""
+
 credits = [es(li) for li in re.findall(r"<li>([^<]*?(?:«|&laquo;).*?Flickr</a></li>)", SRC)]
 credits = [re.sub(r"\s*·\s*Flickr$", "", c) for c in credits]
 
@@ -279,7 +289,7 @@ page(f'''{h("Publicaciones y prensa", "Próximas publicaciones")}
 
 # 17 · Legislación
 page(f'''{h("Referencia", "Legislación de interés")}<p class="intro">{e(leg_intro)}</p>
-<div class="laws">{"".join(f'<div><h3>{e(g)}</h3><ul>{"".join(f"<li><b>{e(no)}</b><span>{e(name)}{(chr(10) + e(note)) if note and len(note) < 120 else ""}</span></li>" for no, name, note in laws)}</ul></div>' for g, laws in law_groups)}</div>
+<div class="laws">{"".join(f'<div><h3>{e(g)}</h3><ul>{"".join(f"<li><b>{e(no)}</b><span>{e(name)}{(chr(10) + e(short_note(note))) if short_note(note) else ""}</span></li>" for no, name, note in laws)}</ul></div>' for g, laws in law_groups)}</div>
 <p class="note">{e(leg_note)} Los textos completos, incluidos los consolidados no oficiales preparados por ESLA, están disponibles para descarga en nuestro sitio web.</p>''', n=17, head="Legislación de interés")
 
 # 18 · Cómo trabajamos
