@@ -67,7 +67,7 @@ def build_html():
     src = (SITE / "index.html").read_text(encoding="utf-8")
     areas = [html.unescape(x) for x in re.findall(r'<article class="tile"[^>]*>\s*<div class="ph"><img[^>]*><h3><span lang="es">([^<]*)</span>', src)]
     team = re.findall(r'<div class="portrait">\s*<img src="assets/([^"]+)" alt="([^"]+)"', src)
-    assert len(areas) == 10 and len(team) == 9, (len(areas), len(team))
+    assert len(areas) == 10 and len(team) == 8, (len(areas), len(team))
     pages = {}
     pages["intro"] = doc(f'''<img class="bg" src="{a("img-justicia.jpg")}"><div class="shade"></div>
 <div class="safe"><div class="brand">{MARK}<div><b>ESLA</b><span>Abogados Consultores</span></div></div>

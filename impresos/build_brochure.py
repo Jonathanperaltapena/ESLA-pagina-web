@@ -105,8 +105,8 @@ press = dict(
 )
 aw_sec = one(r'(<article class="press award".*?</article>)', news_sec)
 award = dict(
-    photo=one(r'<img src="(assets/[^"]+)"', aw_sec),
-    caption=es(one(r"<figcaption>(.*?)</figcaption>", aw_sec)),
+    photo=one(r'<video[^>]*poster="(assets/[^"]+)"', aw_sec),
+    caption=re.sub(r"^Entrevista al |\s*\(\d+ min\)", "", es(one(r'<figure class="award-video">.*?<figcaption>(.*?)</figcaption>', aw_sec))),
     kicker=es(one(r'<span class="kicker">(.*?)</span>\s*<h3>', aw_sec)),
     title=es(one(r"<h3>(.*?)</h3>", aw_sec)),
     text=es(one(r"</h3>\s*<p>(.*?)</p>", aw_sec)),
